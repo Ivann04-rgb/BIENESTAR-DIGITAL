@@ -91,7 +91,7 @@ body {
 }
 
 .sidebar-label {
-    color: #607d83;
+    color: #829da2;
     margin-bottom: 17px;
 }
 
@@ -132,7 +132,7 @@ nav {
 .sidebar-footer small {
     display: block;
     margin-top: 9px;
-    color: #607d83;
+    color: #829da2;
     font-size: 9px;
     letter-spacing: 1px;
 }
@@ -470,7 +470,7 @@ footer {
     justify-content: space-between;
     gap: 15px;
     padding: 20px 0;
-    color: #637e83;
+    color: #829da2;
     font-size: 9px;
     letter-spacing: 1px;
 }
@@ -508,7 +508,9 @@ footer {
     }
 
     nav {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 8px;
     }
 
     .nav-link {
@@ -575,4 +577,15 @@ footer {
 
 .upload-button {
     display: none;
+}
+
+/* Accesibilidad: indicador visible de navegación por teclado */
+.nav-link:focus-visible,
+#csvFile:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+#csvFile:focus-visible {
+    border-radius: 5px;
 }

@@ -1,4 +1,3 @@
-
 const REQUIRED_FIELDS = [
     "astronauta_id",
     "nombre",
@@ -9,6 +8,29 @@ const REQUIRED_FIELDS = [
     "meta_actividad_minutos"
 ];
 
+const NUMERIC_RULES = {
+    horas_sueno: {
+        min: 0,
+        max: 24
+    },
+    actividad_minutos: {
+        min: 0,
+        max: 1440,
+        integer: true
+    },
+    meta_sueno_horas: {
+        min: 0,
+        max: 24,
+        exclusiveMin: true
+    },
+    meta_actividad_minutos: {
+        min: 0,
+        max: 1440,
+        exclusiveMin: true,
+        integer: true
+    }
+};
+
 /**
  * Valida la estructura y los valores de un registro.
  * @param {Object} record
@@ -17,7 +39,7 @@ const REQUIRED_FIELDS = [
 export function validateRecord(record) {
     const errors = [];
 
-    if (!record || typeof record !== "object") {
+    if (!record || typeof record !== "object" || Array.isArray(record)) {
         return {
             valid: false,
             errors: ["El registro no es un objeto válido."]
@@ -44,22 +66,34 @@ export function validateRecord(record) {
 }
 
 /**
- * Valida los campos numéricos de un registro.
+ * Valida los campos numéricos del registro.
  * @param {Object} record
  * @returns {string[]}
  */
 function validateNumericFields(record) {
     const errors = [];
 
-    const numericRules = {
-        horas_sueno: { min: 0 },
-        actividad_minutos: { min: 0 },
-        meta_sueno_horas: { min: 0, exclusive: true },
-        meta_actividad_minutos: { min: 0, exclusive: true }
-    };
+    for (const [field, rule] of Object.entries(NUMERIC_RULES)) {
+        const rawValue = record[field];
 
-    for (const [field, rule] of Object.entries(numericRules)) {
-        const value = Number(record[field]);
+        // Los campos vacíos ya fueron informados como obligatorios.
+        if (
+            rawValue === undefined ||
+            rawValue === null ||
+            String(rawValue).trim() === ""
+        ) {
+            continue;
+        }
+
+        const normalizedValue = String(rawValue).trim();
+
+        // Acepta números decimales con punto, sin aceptar notación hexadecimal.
+        if (!/^-?(?:\d+\.?\d*|\.\d+)$/.test(normalizedValue)) {
+            errors.push(`El campo ${field} debe ser numérico.`);
+            continue;
+        }
+
+        const value = Number(normalizedValue);
 
         if (!Number.isFinite(value)) {
             errors.push(`El campo ${field} debe ser numérico.`);
@@ -67,11 +101,15 @@ function validateNumericFields(record) {
         }
 
         if (
-            rule.exclusive
-                ? value <= rule.min
-                : value < rule.min
+            (rule.exclusiveMin ? value <= rule.min : value < rule.min) ||
+            value > rule.max
         ) {
             errors.push(`El campo ${field} tiene un valor fuera de rango.`);
+            continue;
+        }
+
+        if (rule.integer && !Number.isInteger(value)) {
+            errors.push(`El campo ${field} debe ser un número entero.`);
         }
     }
 
@@ -84,8 +122,11 @@ function validateNumericFields(record) {
  * @returns {string[]}
  */
 function validateDateField(record) {
-    const errors = [];
     const date = record.fecha;
+
+    if (date === undefined || date === null || String(date).trim() === "") {
+        return [];
+    }
 
     if (
         typeof date !== "string" ||
@@ -96,7 +137,9 @@ function validateDateField(record) {
 
     const [year, month, day] = date.split("-").map(Number);
 
-    const parsedDate = new Date(Date.UTC(year, month - 1, day));
+    const parsedDate = new Date(0);
+    parsedDate.setUTCFullYear(year, month - 1, day);
+    parsedDate.setUTCHours(0, 0, 0, 0);
 
     const isValidDate =
         parsedDate.getUTCFullYear() === year &&
@@ -104,8 +147,8 @@ function validateDateField(record) {
         parsedDate.getUTCDate() === day;
 
     if (!isValidDate) {
-        errors.push("La fecha ingresada no existe en el calendario.");
+        return ["La fecha ingresada no existe en el calendario."];
     }
 
-    return errors;
+    return [];
 }

@@ -1,4 +1,4 @@
-// Carga de datos desde el archivo CSV.
+// Carga y procesamiento inicial de archivos CSV.
 
 const REQUIRED_COLUMNS = [
     "astronauta_id",
@@ -9,6 +9,7 @@ const REQUIRED_COLUMNS = [
     "meta_sueno_horas",
     "meta_actividad_minutos"
 ];
+
 /**
  * Lee un archivo CSV y devuelve sus registros.
  * @param {File} file
@@ -19,13 +20,17 @@ export async function loadCsvFile(file) {
         throw new Error("El archivo seleccionado no es válido.");
     }
 
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+        throw new Error("El archivo seleccionado debe tener extensión .csv.");
+    }
+
     const csvText = await file.text();
 
     return parseCsvText(csvText);
 }
 
 /**
- * Interpreta el contenido CSV y verifica sus encabezados.
+ * Interpreta el contenido CSV y verifica su estructura.
  * @param {string} csvText
  * @returns {Array<Object>}
  */
@@ -35,7 +40,7 @@ export function parseCsvText(csvText) {
     }
 
     if (!globalThis.Papa) {
-        throw new Error("No se encuentra cargado Papa Parse.");
+        throw new Error("No se encuentra cargado PapaParse.");
     }
 
     const result = Papa.parse(csvText, {
@@ -45,9 +50,19 @@ export function parseCsvText(csvText) {
             header.replace(/^\uFEFF/, "").trim()
     });
 
-    if (result.errors.length > 0) {
+    if (result.meta.renamedHeaders) {
         throw new Error(
-            `Error al interpretar el CSV: ${result.errors[0].message}`
+            "El CSV contiene encabezados duplicados. Revisá los nombres de las columnas."
+        );
+    }
+
+    const fatalErrors = result.errors.filter(
+        error => error.code !== "UndetectableDelimiter"
+    );
+
+    if (fatalErrors.length > 0) {
+        throw new Error(
+            `Error al interpretar el CSV: ${fatalErrors[0].message}`
         );
     }
 

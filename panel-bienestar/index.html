@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma experimental para importar, procesar y validar registros ficticios de bienestar de una tripulación espacial.">
+    <meta name="theme-color" content="#0b1420">
     <title>BIENESTAR DIGITAL | Orbital Biosphere</title>
     <link rel="stylesheet" href="./css/estilos.css">
 </head>
@@ -19,7 +21,7 @@
 
         <div class="sidebar-label">CENTRO DE CONTROL</div>
 
-        <nav>
+        <nav aria-label="Navegación principal">
             <a href="#inicio" class="nav-link active">◉ <span>Resumen general</span></a>
             <a href="#importacion" class="nav-link">↥ <span>Importar datos</span></a>
             <a href="#registros" class="nav-link">▤ <span>Registros</span></a>
@@ -81,10 +83,10 @@
                     <span>Formato admitido: CSV</span>
                 </div>
                 <label for="csvFile" class="upload-button">Explorar archivos</label>
-                <input type="file" id="csvFile" accept=".csv">
+                <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Seleccionar archivo CSV" />
             </div>
 
-            <p id="estadoCarga" class="upload-status">
+            <p id="estadoCarga" class="upload-status" aria-live="polite">
                 Esperando un archivo CSV.
             </p>
         </section>

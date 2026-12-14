@@ -26,6 +26,7 @@ function createTable(headers, rows) {
     headers.forEach(header => {
         const th = document.createElement("th");
         th.textContent = header;
+        th.scope = "col";
         headerRow.appendChild(th);
     });
 
@@ -93,7 +94,7 @@ function renderErrors(invalidRecords) {
 
     errorsContainer.appendChild(
         createTable(
-            ["Fila", "Astronauta ID", "Errores detectados"],
+            ["Registro", "Astronauta ID", "Errores detectados"],
             rows
         )
     );
@@ -153,27 +154,30 @@ fileInput.addEventListener("change", async (event) => {
             statusElement,
             `Archivo "${file.name}" procesado correctamente.`
         );
-
-        console.log("CSV cargado correctamente.");
-        console.log("Cantidad de registros:", records.length);
-        console.log("Registros válidos:", validRecords.length);
-        console.log("Registros inválidos:", invalidRecords.length);
-
-        console.table(validRecords);
-        console.table(invalidRecords);
-
     } catch (error) {
+        const errorMessage = error.message || "Error desconocido.";
+
         updateText(
             statusElement,
-            `Error al procesar el archivo: ${error.message}`
+            `Error al procesar el archivo: ${errorMessage}`
         );
 
-        const message = document.createElement("p");
-        message.className = "empty-state";
-        message.textContent = error.message;
-        resultsContainer.appendChild(message);
+        resultsContainer.replaceChildren();
+        errorsContainer.replaceChildren();
 
-        console.error("Error de ingesta:", error.message);
+        const resultMessage = document.createElement("p");
+        resultMessage.className = "empty-state";
+        resultMessage.textContent = errorMessage;
+
+        resultsContainer.appendChild(resultMessage);
+
+        const errorTitle = document.createElement("p");
+        errorTitle.className = "empty-state";
+        errorTitle.textContent = "No se pudo completar la importación.";
+
+        errorsContainer.appendChild(errorTitle);
+
+        console.error("Error de ingesta:", errorMessage);
 
     } finally {
         // Permite volver a seleccionar el mismo archivo.
