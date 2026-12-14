@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIENESTAR DIGITAL | Orbital Biosphere</title>
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div>
+                <strong>BIENESTAR</strong>
+                <span>DIGITAL SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">CENTRO DE CONTROL</div>
+
+        <nav>
+            <a href="#inicio" class="nav-link active">◉ <span>Resumen general</span></a>
+            <a href="#importacion" class="nav-link">↥ <span>Importar datos</span></a>
+            <a href="#registros" class="nav-link">▤ <span>Registros</span></a>
+            <a href="#incidencias" class="nav-link">◇ <span>Validaciones</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Sistema preparado
+            <small>ORBITAL BIOSPHERE · v1.0</small>
+        </div>
+    </aside>
+
+    <main id="inicio">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">MISSION CONTROL / DATA ANALYTICS</span>
+                <h1>Panel de bienestar</h1>
+                <p>Monitoreo y validación de datos de la tripulación.</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SISTEMA ACTIVO
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div class="welcome-content">
+                <span class="eyebrow">ORBITAL BIOSPHERE PROJECT</span>
+                <h2>Tecnología en equilibrio<br>con el bienestar humano.</h2>
+                <p>
+                    Plataforma experimental para la ingesta y validación
+                    de indicadores de bienestar de tripulaciones espaciales.
+                </p>
+            </div>
+            <div class="orbital-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="planet"></div>
+                <div class="planet-leaf">✦</div>
+            </div>
+        </section>
+
+        <section class="import-section" id="importacion">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">01 / DATA INGESTION</span>
+                    <h2>Importación de datos</h2>
+                </div>
+                <span class="section-tag">CSV INPUT</span>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-symbol">↥</div>
+                <div class="upload-text">
+                    <strong>Seleccioná tu archivo de datos</strong>
+                    <span>Formato admitido: CSV</span>
+                </div>
+                <label for="csvFile" class="upload-button">Explorar archivos</label>
+                <input type="file" id="csvFile" accept=".csv">
+            </div>
+
+            <p id="estadoCarga" class="upload-status">
+                Esperando un archivo CSV.
+            </p>
+        </section>
+
+        <section class="metrics-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">02 / DATA QUALITY</span>
+                    <h2>Estado de validación</h2>
+                </div>
+                <span class="section-tag">LIVE SUMMARY</span>
+            </div>
+
+            <div class="metrics-grid">
+                <article class="metric-card">
+                    <span class="metric-label">REGISTROS PROCESADOS</span>
+                    <p id="totalRegistros" class="metric-value">0</p>
+                    <span class="metric-description">Datos importados</span>
+                </article>
+
+                <article class="metric-card valid-card">
+                    <span class="metric-label">REGISTROS VÁLIDOS</span>
+                    <p id="registrosValidos" class="metric-value">0</p>
+                    <span class="metric-description">Datos aceptados</span>
+                </article>
+
+                <article class="metric-card invalid-card">
+                    <span class="metric-label">REGISTROS INVÁLIDOS</span>
+                    <p id="registrosInvalidos" class="metric-value">0</p>
+                    <span class="metric-description">Requieren revisión</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="data-section" id="registros">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">03 / CREW DATABASE</span>
+                    <h2>Registros importados</h2>
+                </div>
+                <span class="section-tag">DATA TABLE</span>
+            </div>
+
+            <div id="tablaResultados" class="table-container">
+                <p class="empty-state">
+                    Los registros aparecerán aquí después de importar un archivo.
+                </p>
+            </div>
+        </section>
+
+        <section class="data-section" id="incidencias">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">04 / QUALITY CONTROL</span>
+                    <h2>Incidencias detectadas</h2>
+                </div>
+                <span class="section-tag">ERROR REPORT</span>
+            </div>
+
+            <div id="tablaErrores" class="table-container">
+                <p class="empty-state">
+                    No hay errores para mostrar.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <span>BIENESTAR DIGITAL</span>
+            <span>EXPERIMENTAL DATA ANALYSIS PLATFORM · 2026</span>
+        </footer>
+
+    </main>
+
+    <script src="./vendor/papaparse.min.js"></script>
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+</html>

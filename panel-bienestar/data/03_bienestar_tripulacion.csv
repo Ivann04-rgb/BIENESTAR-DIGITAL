@@ -1,0 +1,11 @@
+
+astronauta_id,nombre,fecha,horas_sueno,actividad_minutos,meta_sueno_horas,meta_actividad_minutos
+A01,Tripulante Alfa,2026-10-01,8,20,8,30
+A02,Tripulante Beta,2026-10-01,7,40,8,30
+A03,Tripulante Gamma,2026-10-01,8.5,30,8,30
+A01,Tripulante Alfa,2026-10-02,7.5,35,8,30
+A02,Tripulante Beta,2026-10-02,8,30,8,30
+A03,Tripulante Gamma,2026-10-02,6.5,15,8,30
+A01,Tripulante Alfa,2026-10-03,8,30,8,30
+A02,Tripulante Beta,2026-10-03,9,0,8,30
+A03,Tripulante Gamma,2026-10-03,7,25,8,30

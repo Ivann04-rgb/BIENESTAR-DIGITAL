@@ -1,0 +1,11 @@
+# Dependencias locales
+node_modules/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
+
+# Archivos de editores
+.vscode/
+.idea/
