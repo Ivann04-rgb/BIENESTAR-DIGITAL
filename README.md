@@ -27,6 +27,10 @@ El escenario espacial es ficticio y se utiliza como contexto para practicar proc
 - JavaScript (ES Modules)
 - PapaParse 5.7.0
 
+## Demo en línea
+
+[Abrir BIENESTAR DIGITAL](https://ivann04-rgb.github.io/BIENESTAR-DIGITAL/)
+
 ## Ejecución local
 
 Requisitos:
